@@ -84,6 +84,22 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
  document.getElementById('result').style.display='block';
 });
 document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeOrder()});
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const p = document.getElementById('product').value;
+  const id = document.getElementById('gameid').value.trim();
+  const c = document.getElementById('contact').value.trim();
+  const n = document.getElementById('note').value.trim();
+
+  const message = 'Salam! Relax Game-dən sifariş vermək istəyirəm.\n' +
+    'Məhsul: ' + p + '\n' +
+    'PUBG ID: ' + id + '\n' +
+    'Əlaqə: ' + c +
+    (n ? '\nQeyd: ' + n : '');
+
+  window.open('https://wa.me/994505725317?text=' + encodeURIComponent(message), '_blank');
+});
 </script>
 </body>
 </html>
